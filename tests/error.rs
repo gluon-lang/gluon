@@ -160,3 +160,19 @@ fn missing_module_import_does_not_cascade() {
 
     "#]].assert_eq(&result.unwrap_err().to_string());
 }
+
+#[test]
+fn recursive_type_through_implicit_argument_is_an_error() {
+    let _ = ::env_logger::try_init();
+    let vm = support::make_vm();
+    let text = r#"
+let { foldl } = import! std.foldable
+let { max } = import! std.cmp
+let stream @ { Stream, zip_with, ? } = import! std.stream
+
+foldl (\acc x -> zip_with max (stream.of acc) (stream.of x)) [0] [[5], [3]]
+"#;
+    let error = vm.load_script("test", text).unwrap_err();
+    let error = error.to_string();
+    assert!(error.contains("occurs in"), "{}", error);
+}
