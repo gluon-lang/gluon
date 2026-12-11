@@ -750,7 +750,7 @@ where
                 let pretty = |next: &'a SpannedExpr<_>| self.pretty_expr_(next.span.start(), next);
 
                 decls.push((body_spacing, arena.text("(")));
-                decls.push(((arena.nil(), true), arena.nil()));
+                decls.push(((arena.nil(), false), arena.nil()));
 
                 let inner = arena.concat(
                     self.comma_sep_paren(
@@ -760,20 +760,23 @@ where
                         |spanned| spanned.value,
                     ),
                 );
-                let tuple = chain![
-                    arena,
-                    self.nilline_after(expr.span.start() + ByteOffset::from(1)),
-                    inner,
-                    trailing_comma(arena),
-                ]
-                .group();
 
                 let end = if elems.is_empty() {
                     arena.nil()
                 } else {
                     self.nilline_before(expr.span.end() - ByteOffset::from(1))
                 };
-                (tuple, end.append(arena.text(")")))
+                let tuple = chain![
+                    arena,
+                    self.nilline_after(expr.span.start() + ByteOffset::from(1)),
+                    inner,
+                    trailing_comma(arena),
+                ]
+                .nest(INDENT)
+                .append(end)
+                .group();
+
+                (tuple, arena.text(")"))
             }
 
             _ => {
