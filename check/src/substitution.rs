@@ -165,6 +165,12 @@ where
                 let other_id = other.get_id();
                 if let Some(real_type) = self.subs.find_type_for_var(other_id) {
                     typ = real_type;
+                    if let Some(real_var) = typ.get_var() {
+                        if self.var.get_id() == real_var.get_id() {
+                            self.occurs = true;
+                            return;
+                        }
+                    }
                 } else {
                     if self.var.get_id() == other_id {
                         self.occurs = true;
