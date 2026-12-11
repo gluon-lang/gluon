@@ -837,3 +837,23 @@ io.println "World"
     "#]]
     .assert_eq(&format_expr(expr).unwrap());
 }
+
+#[test]
+fn match_alternative_tuple_on_new_line() {
+    let expr = r#"
+match 1 with
+| 1 ->
+    (1, 2)
+"#;
+    assert_diff!(&format_expr(expr).unwrap(), expr, "\n", 0);
+}
+
+#[test]
+fn let_tuple_on_new_line() {
+    let expr = r#"
+let x =
+    (1, 2)
+x
+"#;
+    assert_diff!(&format_expr(expr).unwrap(), expr, "\n", 0);
+}
