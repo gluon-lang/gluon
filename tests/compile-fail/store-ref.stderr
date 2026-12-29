@@ -4,12 +4,12 @@ error[E0521]: borrowed data escapes outside of function
 43 |         ExternModule::new(vm, primitive!(2, f))
    |                               ^^^^^^^^^^^^^^^^
    |                               |
-   |                               `thread` is a reference that is only valid in the function body
+   |                               `thread` is only valid in the function body
    |                               `thread` escapes the function body here
    |                               lifetime `'thread` defined here
    |                               argument requires that `'thread` must outlive `'static`
    |
-   = note: requirement occ.rs because of the type `Test<'_>`, which makes the generic argument `'_` invariant
+   = note: requirement occurs because of the type `Test<'_>`, which makes the generic argument `'_` invariant
    = note: the struct `Test<'vm>` is invariant over the parameter `'vm`
    = help: see <https://doc.rust-lang.org/nomicon/subtyping.html> for more information about variance
    = note: this error originates in the macro `primitive` (in Nightly builds, run with -Z macro-backtrace for more info)

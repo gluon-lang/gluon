@@ -57,3 +57,4 @@ nightly = ["ui_test"]
 [[test]]
 name = "compiletest"
 harness = false
+required-features = ["nightly"]

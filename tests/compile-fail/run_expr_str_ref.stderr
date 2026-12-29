@@ -16,7 +16,6 @@ note: required by a bound in `gluon::ThreadExt::run_expr`
    --> .../lib.rs:705:12
     |
 703 |     fn run_expr<'vm, T>(&'vm self, name: &str, expr_str: &str) -> Result<(T, ArcType)>
-    |        -------- required by a bound in this associated function
 704 |     where
 705 |         T: for<'value> Getable<'vm, 'value> + VmType + Send + 'vm,
     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `ThreadExt::run_expr`

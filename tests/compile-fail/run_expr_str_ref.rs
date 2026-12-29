@@ -9,3 +9,5 @@ fn main() {
     let _ = vm.run_expr::<&str>("", r#" "test" "#);
     //~^ ERROR: the trait bound `for<'value> &str: Getable<'_, 'value>` is not satisfied
 }
+//@normalize-stderr-test: "(?m)^428 \| pub trait ThreadExt: Send \+ Sync \{\n\.\.\.\n" -> ""
+//@normalize-stderr-test: "(?m)^    \|        -------- required by a bound in this associated function\n" -> ""

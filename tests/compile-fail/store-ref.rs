@@ -1,4 +1,4 @@
-//@normalize-stderr-test: "[^ ]*?[\\/]([^\\/]+).rs" -> ".../$1.rs"
+//@normalize-stderr-test: "[^ ]*?[\\/]([^\\/]+)\.rs" -> ".../$1.rs"
 #[macro_use]
 extern crate gluon_vm;
 extern crate gluon;
@@ -44,3 +44,4 @@ fn main() {
         //~^ ERROR: borrowed data escapes outside of function
     });
 }
+//@normalize-stderr-test: "`thread` is (a reference that is )?only valid in the function body" -> "`thread` is only valid in the function body"
